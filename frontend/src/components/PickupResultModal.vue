@@ -36,7 +36,7 @@
 
       <template v-else-if="result.type === 'text/plain' || result.type === 'text'">
         <ScrollArea class="max-h-80 rounded-lg border bg-muted/40 p-4">
-          <pre class="whitespace-pre-wrap break-words font-mono text-sm">{{ result.content }}</pre>
+          <pre class="whitespace-pre-wrap wrap-anywhere font-mono text-sm">{{ result.content }}</pre>
         </ScrollArea>
         <Button class="w-full" @click="copyText">
           <CopyIcon />
@@ -48,7 +48,7 @@
         <div class="flex items-center gap-3 rounded-lg border p-4">
           <div class="rounded-md bg-muted p-3"><FileIcon /></div>
           <div class="min-w-0">
-            <p class="truncate font-medium">{{ result.filename }}</p>
+            <p class="wrap-anywhere font-medium">{{ result.filename }}</p>
             <p class="text-sm text-muted-foreground">{{ formatSize(result.size) }}</p>
           </div>
         </div>

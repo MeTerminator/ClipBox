@@ -2,11 +2,11 @@
   <Dialog :open="open" @update:open="(value) => !value && close()">
     <DialogContent v-if="item" class="sm:max-w-2xl">
       <DialogHeader>
-        <DialogTitle class="flex items-center gap-2">
+        <DialogTitle class="flex items-start gap-2 pr-8 [&>svg]:shrink-0">
           <FileIcon v-if="item.type === 'file'" />
           <LinkIcon v-else-if="item.type === 'link'" />
           <FileTextIcon v-else />
-          {{ item.filename || typeLabel }}
+          <span class="wrap-anywhere">{{ item.filename || typeLabel }}</span>
         </DialogTitle>
         <DialogDescription class="flex flex-wrap gap-x-4 gap-y-1">
           <span v-if="item.expiresAt">{{ t("clip.expiresAt") }} {{ formatDate(item.expiresAt) }}</span>
@@ -27,11 +27,11 @@
           </Card>
 
           <div class="grid grid-cols-2 gap-2">
-            <Button variant="outline" class="h-auto justify-start py-3" @click="copyWget">
+            <Button variant="outline" class="h-auto justify-start whitespace-normal py-3" @click="copyWget">
               <TerminalIcon />
               <span class="text-left"><span class="block">wget</span><span class="block text-xs text-muted-foreground">{{ t("clip.copyWget") }}</span></span>
             </Button>
-            <Button variant="outline" class="h-auto justify-start py-3" @click="copyCurl">
+            <Button variant="outline" class="h-auto justify-start whitespace-normal py-3" @click="copyCurl">
               <TerminalIcon />
               <span class="text-left"><span class="block">curl</span><span class="block text-xs text-muted-foreground">{{ t("clip.copyCurl") }}</span></span>
             </Button>

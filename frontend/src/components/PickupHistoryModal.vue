@@ -23,10 +23,10 @@
               <span class="block truncate font-medium">
                 {{ record.kind === "room" ? record.name || t("rooms.unnamed") : record.filename || typeLabel(record.type) }}
               </span>
-              <span v-if="record.kind === 'room'" class="block text-xs text-muted-foreground">
+              <span v-if="record.kind === 'room'" class="block whitespace-normal wrap-anywhere text-xs text-muted-foreground">
                 {{ record.id }} · {{ record.nickname }} · {{ formatDate(record.joinedAt) }}
               </span>
-              <span v-else class="block text-xs text-muted-foreground">
+              <span v-else class="block whitespace-normal wrap-anywhere text-xs text-muted-foreground">
                 {{ record.code }} · {{ formatDate(record.retrievedAt) }}
               </span>
             </span>

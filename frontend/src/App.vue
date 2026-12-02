@@ -10,21 +10,21 @@
   </div>
 
   <header class="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-    <div class="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
+    <div class="mx-auto flex min-h-14 w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2">
       <router-link :to="{ name: 'home' }" class="flex items-center gap-2 font-semibold">
         <img src="/favicon.svg" alt="" aria-hidden="true" class="size-7 shrink-0" />
         <span>ClipBox</span>
       </router-link>
       <div class="flex items-center gap-2">
         <Select v-model="locale" @update:model-value="saveLang">
-          <SelectTrigger class="w-32"><SelectValue placeholder="Language" /></SelectTrigger>
+          <SelectTrigger class="sm:w-32"><SelectValue placeholder="Language" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="en">English</SelectItem>
             <SelectItem value="zh">简体中文</SelectItem>
           </SelectContent>
         </Select>
         <Select v-model="themePreference" @update:model-value="setTheme">
-          <SelectTrigger class="w-32" :aria-label="t('nav.theme')"><SelectValue /></SelectTrigger>
+          <SelectTrigger class="sm:w-32" :aria-label="t('nav.theme')"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="light"><Sun />{{ t('nav.themeLight') }}</SelectItem>
             <SelectItem value="dark"><Moon />{{ t('nav.themeDark') }}</SelectItem>

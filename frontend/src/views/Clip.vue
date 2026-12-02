@@ -65,7 +65,7 @@
                 <p v-if="!selectedFile" class="font-medium text-foreground">
                   {{ $t("clip.dropFile") }}
                 </p>
-                <p v-else class="font-bold text-foreground">
+                <p v-else class="wrap-anywhere font-bold text-foreground">
                   {{ selectedFile.name }} ({{ formatSize(selectedFile.size) }})
                 </p>
               </div>
@@ -204,7 +204,7 @@
           :key="item.code"
           class="flex items-center justify-between rounded-lg border p-3"
         >
-          <div class="flex w-full items-center gap-3 overflow-hidden">
+          <div class="flex min-w-0 w-full flex-wrap items-center gap-x-3 gap-y-1">
             <span class="text-muted-foreground shrink-0">
               <component :is="getIconComponent(item.type)" class="h-4 w-4" />
             </span>

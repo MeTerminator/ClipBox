@@ -82,8 +82,8 @@
             <div v-if="!messages.length" class="flex h-[460px] flex-col items-center justify-center gap-2 text-center text-muted-foreground"><MessagesSquareIcon class="size-8" /><p>{{ t("rooms.empty") }}</p></div>
             <div v-else class="space-y-4">
               <article v-for="message in messages" :key="message.id" :class="['flex flex-col gap-1', message.sender.id === session.room.current_member_id ? 'items-end' : 'items-start']">
-                <div class="flex items-center gap-2 text-xs text-muted-foreground"><ClipboardIcon v-if="message.source === 'clipboard'" class="size-4 text-amber-500" :title="t('rooms.clipboard')" /><span>{{ message.sender.nickname }}</span><span>{{ formatTime(message.created_at) }}</span></div>
-                <div v-if="message.kind === 'text'" class="max-w-[85%] whitespace-pre-wrap rounded-lg bg-muted px-3 py-2 text-sm">{{ message.text }}</div>
+                <div class="flex items-center gap-2 text-xs text-muted-foreground"><ClipboardIcon v-if="message.source === 'clipboard'" class="size-4 text-amber-500" :title="t('rooms.clipboard')" /><span class="wrap-anywhere">{{ message.sender.nickname }}</span><span>{{ formatTime(message.created_at) }}</span></div>
+                <div v-if="message.kind === 'text'" class="max-w-[85%] whitespace-pre-wrap wrap-anywhere rounded-lg bg-muted px-3 py-2 text-sm">{{ message.text }}</div>
                 <Button v-else-if="message.file" variant="outline" class="h-auto max-w-[85%] justify-start py-3" :title="roomFileActionTitle(message)" :disabled="downloadingRoomFiles.has(downloadedFileKey(message))" @click="downloadFile(message)"><FileIcon /><span class="min-w-0 text-left"><span class="block truncate font-medium">{{ message.file.name }}</span><span class="block text-xs text-muted-foreground">{{ formatSize(message.file.size) }}</span></span><LoaderCircleIcon v-if="downloadingRoomFiles.has(downloadedFileKey(message))" class="animate-spin" /><FolderOpenIcon v-else-if="isDesktopClient() && downloadedRoomFiles[downloadedFileKey(message)]" /><DownloadIcon v-else /></Button>
               </article>
             </div>
