@@ -61,7 +61,6 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import QRCode from "qrcode";
 import { useI18n } from "vue-i18n";
 import { CopyIcon, FileIcon, FileTextIcon, LinkIcon, Loader2Icon, TerminalIcon } from "@lucide/vue";
 import { Button } from "@/components/ui/button";
@@ -97,14 +96,17 @@ watch(
     copied.value = false;
     qrDataUrl.value = "";
     if (!open || !pickupLink.value) return;
+    const link = pickupLink.value;
     try {
-      qrDataUrl.value = await QRCode.toDataURL(pickupLink.value, {
+      const { default: QRCode } = await import("qrcode");
+      const dataUrl = await QRCode.toDataURL(link, {
         width: 180,
         margin: 0,
         errorCorrectionLevel: "M",
       });
+      if (props.open && pickupLink.value === link) qrDataUrl.value = dataUrl;
     } catch {
-      qrDataUrl.value = "";
+      // Leave the placeholder visible if QR generation fails.
     }
   },
   { immediate: true },

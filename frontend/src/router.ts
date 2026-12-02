@@ -1,13 +1,11 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 import Home from "./views/Home.vue";
-import Clip from "./views/Clip.vue";
-import Rooms from "./views/Rooms.vue";
 
 const routes: RouteRecordRaw[] = [
   { path: "/", name: "home", component: Home },
-  { path: "/create", name: "create", component: Clip },
+  { path: "/create", name: "create", component: () => import("./views/Clip.vue") },
   { path: "/clip", redirect: "/create" },
-  { path: "/rooms/:roomID?", name: "rooms", component: Rooms },
+  { path: "/rooms/:roomID?", name: "rooms", component: () => import("./views/Rooms.vue") },
 ];
 
 export default createRouter({

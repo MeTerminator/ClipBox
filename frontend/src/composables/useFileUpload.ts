@@ -1,5 +1,7 @@
 import { ref } from "vue";
-import CryptoJS from "crypto-js";
+import CryptoJS from "crypto-js/core";
+import "crypto-js/sha1";
+import "crypto-js/lib-typedarrays";
 import { backendURL, uploadBackendURL } from "@/lib/backend";
 
 const HASH_CHUNK_SIZE = 4 * 1024 * 1024;
