@@ -1,11 +1,15 @@
+import { apiBase, basePath, deploymentURL } from "./runtime-config";
+
 const configuredOrigin = (import.meta.env.VITE_API_ORIGIN as string | undefined)?.trim().replace(/\/$/, "");
 const desktopDefaultOrigin = "__TAURI_INTERNALS__" in window ? "http://127.0.0.1:5328" : "";
 
-export const backendOrigin = configuredOrigin || desktopDefaultOrigin || window.location.origin;
+export const backendOrigin = deploymentURL(
+  "",
+  apiBase || configuredOrigin || desktopDefaultOrigin || basePath,
+).replace(/\/$/, "");
 
 export function backendURL(path: string, origin = backendOrigin): string {
-  if (/^https?:\/\//i.test(path)) return path;
-  return new URL(path, `${origin}/`).toString();
+  return deploymentURL(path, origin);
 }
 
 interface PublicConfig {
@@ -22,6 +26,8 @@ const uploadRouteStorageKey = `clipbox.upload-route:${backendOrigin}`;
 let uploadOriginPromise: Promise<string> | undefined;
 
 async function detectUploadOrigin(): Promise<string> {
+  if (apiBase) return backendOrigin;
+
   let siteURL = "";
   let directFirst = false;
   try {
@@ -56,7 +62,7 @@ async function detectUploadOrigin(): Promise<string> {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 3000);
     try {
-      const response = await fetch(`${siteURL}/api/clip/upload/__direct_probe__`, {
+      const response = await fetch(backendURL("/api/clip/upload/__direct_probe__", siteURL), {
         cache: "no-store",
         signal: controller.signal,
       });
@@ -93,7 +99,7 @@ export function uploadBackendURL(path: string): Promise<string> {
 }
 
 export function backendWebSocketURL(path: string): string {
-  const url = new URL(path, `${backendOrigin}/`);
+  const url = new URL(backendURL(path));
   url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
   return url.toString();
 }

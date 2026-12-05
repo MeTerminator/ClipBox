@@ -3,13 +3,18 @@ import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 import { VitePWA } from "vite-plugin-pwa";
+import runtimeAssets from "./vite-runtime-assets.ts";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "./",
   plugins: [
     vue(),
     tailwindcss(),
     VitePWA({
+      base: "/",
+      buildBase: "/",
+      scope: "/",
       registerType: "prompt",
       includeAssets: ["favicon.svg", "pwa-192.png", "pwa-512.png"],
       manifest: {
@@ -40,6 +45,7 @@ export default defineConfig({
         ],
       },
     }),
+    runtimeAssets(),
   ],
   build: {
     outDir: "../www",

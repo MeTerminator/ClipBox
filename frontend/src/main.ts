@@ -7,8 +7,9 @@ import i18n from "./i18n";
 import { backendOrigin, initializeUploadRoute } from "./lib/backend";
 import { setDesktopBackendOrigin } from "./lib/desktop";
 import { registerSW } from "virtual:pwa-register";
+import { apiBase, basePath, cdn } from "./lib/runtime-config";
 
-if (!("__TAURI_INTERNALS__" in window)) {
+if (!("__TAURI_INTERNALS__" in window) && !cdn && !apiBase && basePath === "/") {
   const updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {

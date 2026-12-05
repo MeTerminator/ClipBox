@@ -172,6 +172,7 @@ import { toast } from "vue-sonner";
 import { useFileUpload } from "@/composables/useFileUpload";
 import { setRoomFileCodeHandler, setRoomFileDropHandler } from "@/composables/fileDropTarget";
 import { backendOrigin, backendURL, backendWebSocketURL, uploadBackendURL } from "@/lib/backend";
+import { apiBase } from "@/lib/runtime-config";
 import {
   isDesktopClient,
   listenForDesktopCopies,
@@ -419,7 +420,15 @@ async function downloadFile(message: RoomMessage) {
     toast.error(errorMessage(error));
   }
 }
-async function copyInvite() { if (!session.value) return; await navigator.clipboard.writeText(`${backendOrigin}/rooms/${session.value.room.id}`); toast.success(t("rooms.copied")); }
+async function copyInvite() {
+  if (!session.value) return;
+  const roomID = session.value.room.id;
+  const url = isDesktopClient() || !apiBase
+    ? backendURL(`/rooms/${roomID}`)
+    : new URL(router.resolve({ name: "rooms", params: { roomID } }).href, window.location.href).href;
+  await navigator.clipboard.writeText(url);
+  toast.success(t("rooms.copied"));
+}
 async function copyRoomID() { if (!session.value) return; await navigator.clipboard.writeText(session.value.room.id); toast.success(t("rooms.roomIDCopied")); }
 async function deleteRoom() { if (!session.value) return; try { await request<void>(`/api/rooms/${session.value.room.id}`, { method: "DELETE" }); leaveRoom(); } catch (error) { toast.error(error instanceof HTTPError && error.status === 403 ? t("rooms.onlyOwner") : errorMessage(error)); } }
 function startEditingName() { roomNameDraft.value = session.value?.room.name || ""; editingName.value = true; }

@@ -12,7 +12,7 @@
   <header class="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
     <div class="mx-auto flex min-h-14 w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2">
       <router-link :to="{ name: 'home' }" class="flex items-center gap-2 font-semibold">
-        <img src="/favicon.svg" alt="" aria-hidden="true" class="size-7 shrink-0" />
+        <img :src="assetURL('favicon.svg')" alt="" aria-hidden="true" class="size-7 shrink-0" />
         <span>ClipBox</span>
       </router-link>
       <div class="flex items-center gap-2">
@@ -68,6 +68,7 @@ import FileDetailModal from "@/components/FileDetailModal.vue";
 import { pendingShareFile, roomFileCodeHandler, roomFileDropHandler } from "@/composables/fileDropTarget";
 import { showDesktopMainWindow, listenForFloatingUploads, type FloatingUploadPayload } from "@/lib/desktop";
 import type { ClipRecord } from "@/types";
+import { assetURL } from "@/lib/runtime-config";
 
 const { locale, t } = useI18n();
 const router = useRouter();

@@ -65,6 +65,20 @@ go run .
 
 前端构建完成后，`go build` 会生成内嵌 `www/` 的独立二进制文件，运行时不再需要单独部署前端目录。首次启动会生成 `data/config.json` 和 SQLite 数据库 `data/clipbox.db`。SQLite 使用纯 Go 驱动，因此 GitHub Actions 打包的 `CGO_ENABLED=0` 二进制也可以直接使用 SQLite。默认监听 `http://127.0.0.1:5328`。前端开发时可在 `frontend/` 中运行 `pnpm run dev`；Vite 会把 `/api/` 代理到 Go 服务。所有后端接口（包括上传、取件、文件/文本下载和房间实时连接）统一使用 `/api/` 前缀。
 
+#### 前端运行时配置
+
+分开部署页面与资源时，编辑构建产物 `www/index.html` 里的 `window.CONFIG` 即可切换地址：
+
+```js
+window.CONFIG = {
+  cdn: "https://box-origin.example.com",
+  base_path: "/",
+  api: "https://box-origin.example.com",
+};
+```
+
+`cdn` 指向含 `assets/` 和 `favicon.svg` 的资源目录，资源服务器需允许页面源跨域加载。`base_path` 是页面路由前缀（如 `/box`），页面服务器需将该前缀下的应用路由回退到 `index.html`。`api` 是后端基址，末尾无需加 `/api`，上传、下载和房间 WebSocket 跟随此地址。留空时使用原有的后端选择逻辑，包括 `VITE_API_ORIGIN`。资源默认从页面站点的 `base_path` 加载。分离部署和非根路径部署会跳过 PWA 注册。
+
 ## 桌面客户端
 
 客户端使用 Tauri 2，复用系统 WebView，支持 Windows、macOS 和 Linux（X11）。客户端以便携版可执行文件分发，不提供安装包。关闭主窗口后会继续驻留系统托盘，点击托盘图标可重新打开。
